@@ -1,0 +1,32 @@
+query RunInput {
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            id
+          }
+        }
+      }
+    }
+
+    buyerIdentity {
+      customer {
+        id
+        metafield(namespace: "custom", key: "customer_group_discount") {
+          value
+        }
+      }
+    }
+  }
+
+  shop {
+    metafield(namespace: "custom", key: "group_discount") {
+      value
+    }
+  }
+}
